@@ -1,45 +1,31 @@
 package game;
 
-/*
-CLASS: Polygon
-DESCRIPTION: A polygon is a sequence of points in space defined by a set of
-             such points, an offset, and a rotation. The offset is the
-             distance between the origin and the center of the shape.
-             The rotation is measured in degrees, 0-360.
-USAGE: You are intended to instantiate this class with a set of points that
-       forever defines its shape, and then modify it by repositioning and
-       rotating that shape. In defining the shape, the relative positions
-       of the points you provide are used, in other words: {(0,1),(1,1),(1,0)}
-       is the same shape as {(9,10),(10,10),(10,9)}.
-NOTE: You don't need to worry about the "magic math" details.
-
-*/
 
 class Polygon {
-  private Point[] shape;   // An array of points.
-  public Point position;   // The offset mentioned above.
-  public double rotation; // Zero degrees is due east.
+  private Point[] shape;   //  array of points
+  public Point position;   //  offset 
+  public double rotation;
   
   public Polygon(Point[] inShape, Point inPosition, double inRotation) {
     shape = inShape;
     position = inPosition;
     rotation = inRotation;
     
-    // First, we find the shape's top-most left-most boundary, its origin.
+    //  find the shape top and left boundary, its origin
     Point origin = shape[0].clone();
     for (Point p : shape) {
       if (p.x < origin.x) origin.x = p.x;
       if (p.y < origin.y) origin.y = p.y;
     }
     
-    // Then, we orient all of its points relative to the real origin.
+    //  orient all of its points relative to the real origin
     for (Point p : shape) {
       p.x -= origin.x;
       p.y -= origin.y;
     }
   }
   
-  // "getPoints" applies the rotation and offset to the shape of the polygon.
+  // "getPoints" applies the rotation and offset to the shape of the polygon
   public Point[] getPoints() {
     Point center = findCenter();
     Point[] points = new Point[shape.length];
@@ -57,7 +43,7 @@ class Polygon {
     return points;
   }
   
-  // "contains" implements some magical math (i.e. the ray-casting algorithm).
+  // "contains" implements some the ray algorithm
   public boolean contains(Point point) {
     Point[] points = getPoints();
     double crossingNumber = 0;
@@ -74,13 +60,9 @@ class Polygon {
   
   public void rotate(int degrees) {rotation = (rotation+degrees)%360;}
   
-  /*
-  The following methods are private access restricted because, as this access
-  level always implies, they are intended for use only as helpers of the
-  methods in this class that are not private. They can't be used anywhere else.
-  */
+
   
-  // "findArea" implements some more magic math.
+  // "findArea" implements area algorithim
   private double findArea() {
     double sum = 0;
     for (int i = 0, j = 1; i < shape.length; i++, j=(j+1)%shape.length) {
@@ -89,8 +71,7 @@ class Polygon {
     return Math.abs(sum/2);
   }
   
-  //Self made method - this is for collisions since our code deals with colliding 
-  //bullets/asteroids. Will return true if either array contains polygon p, false otherwise
+  //Will return true if either array contains polygon p, false otherwise for collisions
   public boolean collides(Polygon other) {
 	  for(Point p: this.getPoints()) {
 		  if(other.contains(p))
@@ -105,7 +86,7 @@ class Polygon {
   }
   
   
-  // "findCenter" implements another bit of math.
+  // "findCenter" implements math to find the center of the polygons using area
   private Point findCenter() {
     Point sum = new Point(0,0);
     for (int i = 0, j = 1; i < shape.length; i++, j=(j+1)%shape.length) {
